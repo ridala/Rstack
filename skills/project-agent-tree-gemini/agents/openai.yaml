@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project agent tree Gemini"
+  short_description: "Coordinate Gemini agents and a Terra Writer"
+  default_prompt: "Use $project-agent-tree-gemini to delegate this repository task and summarize the findings."
+
+policy:
+  allow_implicit_invocation: true

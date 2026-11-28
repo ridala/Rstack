@@ -8,6 +8,8 @@ Skills and practical resources I use for design and development, shared so other
 | --- | --- | --- |
 | [stageshow-figma](skills/stageshow-figma/SKILL.md) | “Use stageshow-figma” | Creates editable product illustrations and UI demonstrations in Figma. |
 | [project-agent-tree](skills/project-agent-tree/SKILL.md) | "Use project-agent-tree" | Launches subagents for repository work with the model, reasoning effort, and service tier specified for each role. |
+| [project-agent-tree-sol-6-1](skills/project-agent-tree-sol-6-1/SKILL.md) | "Use project-agent-tree-sol-6-1" | Uses Sol 6.1 for Root, Explorer, Researcher, and Worker, with the Astra Reviewer and Terra Writer. |
+| [project-agent-tree-gemini](skills/project-agent-tree-gemini/SKILL.md) | "Use project-agent-tree-gemini" | Uses the Neon Orchestrator for Root, Gemini 4 Neon for investigation, implementation, and review, and the Terra Writer. |
 
 With the skill installed, ask “Use `$project-agent-tree` to check what still blocks our first build.” The root launches an Explorer and checks its findings. The session needs a subagent launcher that can apply the role’s model, reasoning effort, and service tier. No project configuration is required.
 
@@ -24,7 +26,15 @@ npx skills add ridala/Rstack --skill stageshow-figma
 
 # Or install the delegation workflow
 npx skills add ridala/Rstack --skill project-agent-tree -g
+
+# Or install the Sol 6.1 variant
+npx skills add ridala/Rstack --skill project-agent-tree-sol-6-1 -g
+
+# Or install the Gemini variant
+npx skills add ridala/Rstack --skill project-agent-tree-gemini -g
 ```
+
+Each agent tree package includes its own instructions and role files. You can install any one by itself. The Writer in each package requires the separate `unslop` skill. Invoke the installed variant by its name to select its profiles. Select the desired Root model when starting a session.
 
 List available skills without installing:
 

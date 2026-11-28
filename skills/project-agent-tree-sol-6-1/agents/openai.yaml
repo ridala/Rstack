@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project agent tree Sol 6.1"
+  short_description: "Coordinate repository agents with Sol 6.1"
+  default_prompt: "Use $project-agent-tree-sol-6-1 to delegate this repository task and summarize the findings."
+
+policy:
+  allow_implicit_invocation: true

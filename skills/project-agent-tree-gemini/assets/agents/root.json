@@ -1,0 +1,9 @@
+{
+  "name": "root",
+  "target": {
+    "providerInstanceId": "antigravity",
+    "model": "gemini-pro-orchestrator-neon",
+    "options": {}
+  },
+  "instructions": "Follow this skill's Root role, assignment, verification, and progress reporting instructions."
+}
