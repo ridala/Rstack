@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project agent tree Hybrid Sol"
+  short_description: "Coordinate a Sol Root and Neon Worker"
+  default_prompt: "Use $project-agent-tree-hybrid-sol to delegate this repository task and summarize the findings."
+
+policy:
+  allow_implicit_invocation: true
