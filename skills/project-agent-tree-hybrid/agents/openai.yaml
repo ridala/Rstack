@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project agent tree Hybrid"
+  short_description: "Coordinate Neon and Codex repository agents"
+  default_prompt: "Use $project-agent-tree-hybrid to delegate this repository task and summarize the findings."
+
+policy:
+  allow_implicit_invocation: true

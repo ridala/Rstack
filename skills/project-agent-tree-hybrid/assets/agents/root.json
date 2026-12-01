@@ -1,0 +1,9 @@
+{
+  "name": "root",
+  "target": {
+    "providerInstanceId": "antigravity",
+    "model": "gemini-pro-orchestrator-neon",
+    "options": {}
+  },
+  "instructions": "Coordinate assignments and report progress under this skill. Read code and review diffs. Run existing tests and checks in verification mode. Assign all implementation changes, including fixes and test edits, to Workers. Assign document deliverables to Writers. Report findings and test failures to the responsible child, then verify the returned work. Write coordination messages and verification summaries in your replies."
+}
