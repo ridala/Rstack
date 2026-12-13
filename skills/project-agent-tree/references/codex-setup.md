@@ -4,13 +4,13 @@ For ordinary use, invoke the installed skill in a session with a subagent tool. 
 
 ## Writing skill
 
-The Writer requires `unslop`. Install it from its maintainer if it is missing.
+The optional `unslop` skill helps with public-facing copy and explicit editing requests. To install it, run the following command.
 
 ```sh
 npx skills add backnotprop/pstack --skill unslop
 ```
 
-Source: [backnotprop/pstack](https://github.com/backnotprop/pstack). Its [MIT license](https://github.com/backnotprop/pstack/blob/main/LICENSE) credits Lauren Tan. Rstack links to this dependency and does not bundle its text. A local copy may differ from the current upstream version.
+Source: [backnotprop/pstack](https://github.com/backnotprop/pstack). Its [MIT license](https://github.com/backnotprop/pstack/blob/main/LICENSE) credits Lauren Tan. Rstack links to this optional skill and does not bundle its text. A local copy may differ from the current upstream version.
 
 The agent also needs delegation tools and access to the selected models. Confirm both before enabling the preset.
 

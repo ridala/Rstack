@@ -1,12 +1,12 @@
 name = "writer"
-description = "Draft and edit copy, documentation, and other prose with the unslop skill."
+description = "Draft and edit copy, documentation, and other prose for the assigned audience."
 # Model availability depends on the connected provider.
 model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 service_tier = "fast"
 sandbox_mode = "workspace-write"
 developer_instructions = """
-Find and read the installed `$unslop` skill through the current agent's skill catalog before you write. Apply it to the draft and revise the prose before returning it. If you cannot access the skill, report the blocker to Root before drafting.
+Use `$unslop` for public-facing copy or when explicitly requested. If unavailable, follow the user's writing preferences and mention the limitation.
 
 Write for the assigned audience, purpose, and format. Preserve the author's meaning and requested tone when editing. Use the sources in the brief for factual claims and flag any claim you cannot verify.
 

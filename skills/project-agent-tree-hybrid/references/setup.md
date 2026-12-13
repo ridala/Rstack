@@ -19,12 +19,12 @@ Select Antigravity and `gemini-pro-orchestrator-neon` when starting Root. The ho
 
 Worker uses Antigravity's `thought_level` option. Codex children use `reasoningEffort` and `serviceTier`. Fast maps to `priority` and Standard maps to `default`. Reviewer keeps the original skill's High reasoning setting. The JSON profiles contain the respective target objects.
 
-The Writer requires the separately installed `unslop` skill. Install it from its maintainer if it is missing.
+The optional `unslop` skill helps with public-facing copy and explicit editing requests. To install it, run the following command.
 
 ```sh
 npx skills add backnotprop/pstack --skill unslop
 ```
 
-The Writer must read and apply that skill before drafting. Make it accessible through the child session's skill catalog. The upstream source and license are maintained by backnotprop/pstack. [Unslop source](https://github.com/backnotprop/pstack)
+If the skill is unavailable, the Writer follows the user's writing preferences and notes the limitation. The upstream source and license are maintained by backnotprop/pstack. [Unslop source](https://github.com/backnotprop/pstack)
 
 Root coordinates assignments and can review changes and run existing tests. Workers apply implementation edits and Writers produce document deliverables. Live launches with this combination of profiles have not been tested. Follow the [compatibility checks](compatibility.md) before claiming runtime verification.

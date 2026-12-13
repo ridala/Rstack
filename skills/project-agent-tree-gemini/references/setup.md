@@ -19,12 +19,12 @@ Select Antigravity and `gemini-pro-orchestrator-neon` when starting Root. The ho
 
 The Antigravity catalog exposes reasoning as `thought_level`. The Writer's Codex launch uses `reasoningEffort` and `serviceTier`. The JSON profiles contain the respective target objects.
 
-The Writer requires the separately installed `unslop` skill. Install it from its maintainer if it is missing.
+The optional `unslop` skill helps with public-facing copy and explicit editing requests. To install it, run the following command.
 
 ```sh
 npx skills add backnotprop/pstack --skill unslop
 ```
 
-The Writer must read and apply that skill before drafting. Make it accessible through the child session's skill catalog. The upstream source and license are maintained by backnotprop/pstack. [Unslop source](https://github.com/backnotprop/pstack)
+If the skill is unavailable, the Writer follows the user's writing preferences and notes the limitation. The upstream source and license are maintained by backnotprop/pstack. [Unslop source](https://github.com/backnotprop/pstack)
 
 The Gemini model identifiers and reasoning options were checked against the connected T3 catalog. Live launches with these profiles have not been tested. Follow the [compatibility checks](compatibility.md) before claiming runtime verification.

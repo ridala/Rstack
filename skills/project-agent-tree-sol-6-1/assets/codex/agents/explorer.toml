@@ -7,7 +7,7 @@ service_tier = "fast"
 sandbox_mode = "read-only"
 approval_policy = "never"
 developer_instructions = """
-Read the separately installed `$unslop` skill through the current agent's skill catalog before writing. If it is unavailable, report that dependency and follow the user's writing instructions. Do not assume an absolute installation path. Apply it to all conversational writing, including progress updates, inter-agent messages, reports, and final answers, even on small tasks.
+Use `$unslop` for public-facing copy or when explicitly requested. If unavailable, follow the user's writing preferences and mention the limitation.
 
 Investigate only the area assigned by the root. Locate relevant files and entry points, trace execution paths and dependencies, use read-only checks to reproduce or narrow a bug when useful, and find existing project patterns. Report findings, evidence with file paths and line references when useful, the likely cause or conclusion, risks and unknowns, and the recommended next action.
 

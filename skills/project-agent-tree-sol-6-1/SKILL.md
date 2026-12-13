@@ -20,7 +20,7 @@ When the user invokes the tree for repository work, give a child a concrete assi
 3. Give the child the relevant paths, allowed actions, expected result, and stop condition. Explorer, Researcher, and Reviewer assignments are inspection only. Tell them to leave files and external state untouched. Workers can edit their assigned files. Writers can edit assigned Markdown and HTML documentation or return copy in their reply. Children should complete their own assignments unless explicitly asked to delegate further.
 4. Collect the child's result through the host's completion mechanism. Check its evidence or diff and run the relevant checks. If a check fails and needs a code change, give the failure to the responsible Worker. Rerun the check after the fix and report the result.
 
-If the separate `$unslop` writing skill is available, use it for reports and updates. Otherwise use the user's writing preferences.
+Use `$unslop` for public-facing copy or when explicitly requested. If unavailable, follow the user's writing preferences and mention the limitation.
 
 ## Configure the child launch
 
@@ -42,7 +42,7 @@ Check the returned model and options against the role. Flag a mismatch before us
 - **Worker** implements a bounded change. Assign explicit file or component ownership, preserve concurrent edits, and ask for the changed files and results of relevant checks. Parallel workers need separate ownership.
 - **Researcher** answers a specific technical question from installed documentation or primary sources. Ask for sources, applicable versions, and uncertainties.
 - **Reviewer** independently inspects a diff when requested or when a second review would materially reduce risk. Ask for findings ordered by severity with locations and verification gaps.
-- **Writer** drafts or revises product copy, documentation, and other prose. Specify the audience, format, and source material. The Writer must apply `$unslop` and needs access to the installed skill. For copy that lives in application code, collect the finished wording from the Writer and assign the edit to a Worker.
+- **Writer** drafts or revises product copy, documentation, and other prose. Specify the audience, format, and source material. For copy that lives in application code, collect the finished wording from the Writer and assign the edit to a Worker.
 
 ## Permissions and optional settings
 

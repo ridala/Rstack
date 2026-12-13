@@ -15,7 +15,7 @@ Skills and practical resources I use for design and development, shared so other
 
 With the skill installed, ask “Use `$project-agent-tree` to check what still blocks our first build.” The root launches an Explorer and checks its findings. The session needs a subagent launcher that can apply the role’s model, reasoning effort, and service tier. No project configuration is required.
 
-Root can run independent assignments in parallel, including two Explorers with different scopes. The Writer drafts and revises prose and requires the separately installed [unslop skill](skills/project-agent-tree/references/codex-setup.md#writing-skill).
+Root can run independent assignments in parallel, including two Explorers with different scopes. The Writer drafts and revises prose. For public-facing copy or explicit requests, it uses the optional [unslop skill](skills/project-agent-tree/references/codex-setup.md#writing-skill).
 
 To register named roles in a project, see the [optional Codex preset](skills/project-agent-tree/references/codex-setup.md) and its [tested limitations](skills/project-agent-tree/references/compatibility.md).
 
@@ -42,7 +42,7 @@ npx skills add ridala/Rstack --skill project-agent-tree-hybrid -g
 npx skills add ridala/Rstack --skill project-agent-tree-hybrid-sol -g
 ```
 
-Each agent tree package includes its own instructions and role files. You can install any one by itself. The Writer in each package requires the separate `unslop` skill. Invoke the installed variant by its name to select its profiles. Select the desired Root model when starting a session.
+Each agent tree package includes its own instructions and role files. You can install any one by itself. Writers can complete assignments without `unslop` by following the user's writing preferences. Invoke the installed variant by its name to select its profiles. Select the desired Root model when starting a session.
 
 List available skills without installing:
 

@@ -15,7 +15,7 @@ Codex did not expose the effective backend tier in these turn records. All four 
 
 ### Repeat the acceptance check
 
-Use a checkout without project role files. Start Root with settings that differ from the roles being tested. Invoke the installed skill with a concrete task for each role, leaving model and tier out of the prompt. Give the Worker an owned scratch file. Use an inspection-only inventory for the Explorer, a sourced lookup for the Researcher, and a diff with a known discrepancy for the Reviewer. Give the Writer a copy brief with `$unslop` installed and check that the Writer reads it and returns the revised copy. To check parallel launches, assign two Explorers different scopes and verify that both run before either finishes.
+Use a checkout without project role files. Start Root with settings that differ from the roles being tested. Invoke the installed skill with a concrete task for each role, leaving model and tier out of the prompt. Give the Worker an owned scratch file. Use an inspection-only inventory for the Explorer, a sourced lookup for the Researcher, and a diff with a known discrepancy for the Reviewer. Give the Writer a public copy brief and verify it uses `$unslop` when available. Repeat without the skill and check that it delivers the copy and notes the limitation. To check parallel launches, assign two Explorers different scopes and verify that both run before either finishes.
 
 For each child, compare its launch record to the bundled role file and check its actual deliverable. Inspect the executed model, reasoning effort and tier option separately. Record any field the execution trace omits. A child name, a plausible answer, or the coordinator’s settings alone cannot pass this check. This follows OpenAI’s guidance to evaluate both the actions taken and the outcome. [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills/)
 
@@ -49,7 +49,7 @@ Before delegating project work with this preset:
 1. Check the actual child model, reasoning effort, service tier, and effective permissions through launcher metadata or another trustworthy configuration record. Asking a model to identify itself is not sufficient.
 2. In a disposable test directory, confirm the launcher enforces read-only access for Explorer, Researcher, and Reviewer. A prompt saying "read-only" is not enforcement. Do not test write restrictions against real project files.
 3. Confirm the Worker can edit only within its permitted workspace and that its approval policy matches the intended project settings.
-4. Confirm the launcher loads each role's instructions and can resolve the installed `unslop` dependency.
+4. Confirm the launcher loads each role's instructions and can run the Writer with or without `unslop`.
 5. Record the client version, checks actually run, observed settings, and anything that remains unverified.
 
 If Root cannot confirm a required setting, report which setting the launcher failed to confirm. Root can inspect the files and run existing checks. Any implementation still needs a Worker that meets the requirements. Do not automatically start separate CLI sessions to bypass host orchestration rules.
