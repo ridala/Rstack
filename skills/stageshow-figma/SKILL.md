@@ -23,7 +23,7 @@ Read the connected Figma tool instructions. Inspect the target selection, surrou
 
 Confirm whether the tools can create native layers, edit instances, wire prototypes, render frames, and play animations. Choose an implementation supported by those capabilities.
 
-If prototype authoring is unavailable, create editable state frames and a transition specification. Label them as unwired. A rendered frame proves appearance only.
+If prototype authoring is unavailable, complete any requested editable states that remain useful. Ask before substituting unwired frames and a transition specification for a working prototype. Label unwired states clearly. A rendered frame proves appearance only.
 
 Completion: a feasible construction and verification method.
 
@@ -55,7 +55,7 @@ Completion: editable artwork with a clear layer structure and correctly fitted c
 
 ## 5. Refine the image
 
-Match the product's typography, iconography, palette, and control conventions. Direct contrast toward the focal action. Use spacing and surface differences to clarify depth.
+Match the product's typography, iconography, palette, and control conventions.
 
 Write meaningful content where understanding depends on it. Simplify peripheral content without replacing the focal information with placeholder shapes.
 
@@ -91,7 +91,7 @@ Completion: understandable cause and effect, a readable result, and a working re
 
 Render the output and inspect hierarchy, text fit, clipping, alignment, assets, and fonts. Check compact layouts at their intended dimensions when requested.
 
-When playback is available, inspect the whole sequence, including intermediate transitions and repeated playback. For interactive work, activate every intended hotspot and check dismissal and replay behavior.
+When playback is available, inspect the whole sequence, including intermediate transitions and repeated playback. When an exported video and native video input are available, inspect the video directly. Check timing, movement, transitions, and settling between keyframes. For interactive work, activate every intended hotspot and check dismissal and replay behavior.
 
 Fix the largest visible defect first. If playback cannot be tested, report that limitation explicitly rather than inferring success from static frames.
 

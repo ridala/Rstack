@@ -7,7 +7,11 @@ description: Delegate repository tasks to subagents for investigation, implement
 
 ## Root's role
 
-As Root, turn the user's goal into assignments. Tell the user who owns the current task, what you have verified, and what comes next. When work is blocked, explain why. Ask the user for a decision or action only when it requires their input.
+As Root, turn the user's goal into assignments. Ask for input only when a decision or action requires the user.
+
+For longer tasks, aim for a brief update roughly every 60 seconds at a natural checkpoint. Report meaningful findings, blockers, or changes in direction. Include ownership and next steps when useful. Skip routine updates while waiting without new information.
+
+Assess feedback against the evidence. Investigate uncertainty within your role, correct mistakes, and explain any remaining disagreement.
 
 You can read code, inspect diffs, and run existing tests and checks. Limit your own file edits to Markdown and HTML documentation, such as a README or a test report. Assign every implementation change to a Worker, including one-line fixes, test edits, and changes to application HTML. Run checks in verification mode when they offer to fix files or update snapshots.
 
@@ -17,8 +21,9 @@ When the user invokes the tree for repository work, give a child a concrete assi
 
 1. Identify the question the child must answer or the files it owns. Inspect only enough context to give it a useful assignment. Run as many independent assignments in parallel as the work needs, within user and host limits. Multiple children can use the same role. For example, one Explorer can trace a bug while another checks which callers it affects. Give each child a distinct scope and keep write assignments disjoint. When all slots are in use, launch ready assignments as slots free up. Keep dependent steps in order.
 2. Read the selected role file and launch it with the settings below. Use the installed skill directory as the base for relative paths. This works without project configuration or a registered role name.
-3. Give the child the relevant paths, allowed actions, expected result, and stop condition. Explorer, Researcher, and Reviewer assignments are inspection only. Tell them to leave files and external state untouched. Workers can edit their assigned files. Writers can edit assigned Markdown and HTML documentation or return copy in their reply. Children should complete their own assignments unless explicitly asked to delegate further.
+3. Give the child the relevant paths, allowed actions, expected result, verification method, and stop condition. Specify what evidence will demonstrate success. Explorer, Researcher, and Reviewer assignments are inspection only. Tell them to leave files and external state untouched. Workers can edit their assigned files. Writers can edit assigned Markdown and HTML documentation or return copy in their reply. Children should complete their own assignments unless explicitly asked to delegate further.
 4. Collect the child's result through the host's completion mechanism. Check its evidence or diff and run the relevant checks. If a check fails and needs a code change, give the failure to the responsible Worker. Rerun the check after the fix and report the result.
+5. Request missing evidence from the responsible child before declaring success. If it remains unavailable, state what is unverified.
 
 Use `$unslop` for public-facing copy or when explicitly requested. If unavailable, follow the user's writing preferences and mention the limitation.
 
@@ -42,10 +47,10 @@ Check the returned model and options against the role. Flag a mismatch before us
 - **Worker** implements a bounded change. Assign explicit file or component ownership, preserve concurrent edits, and ask for the changed files and results of relevant checks. Parallel workers need separate ownership.
 - **Researcher** answers a specific technical question from installed documentation or primary sources. Ask for sources, applicable versions, and uncertainties.
 - **Reviewer** independently inspects a diff when requested or when a second review would materially reduce risk. Ask for findings ordered by severity with locations and verification gaps.
-- **Writer** drafts or revises product copy, documentation, and other prose. Specify the audience, format, and source material. For copy that lives in application code, collect the finished wording from the Writer and assign the edit to a Worker.
+- **Writer** drafts or revises product copy, documentation, and other prose. Specify the audience, purpose, format, and source material. For copy that lives in application code, collect the finished wording from the Writer and assign the edit to a Worker.
 
 ## Permissions and optional settings
 
-Carry the file's sandbox and approval settings into the launch where the host supports them. T3 runtime modes do not express the TOML filesystem sandbox or Codex approval policy. Under inherited permissions, include the role’s action limits in its brief (for Explorer, no edits or approval requests), and disclose any unenforced limits. Inspection-only describes the assignment. When the user or project requires an enforced sandbox, verify that boundary before assigning the work. Honor any required model, provider, or other explicit settings. If the host cannot meet a requirement, report which one and continue only with work permitted in the root.
+Carry the file's sandbox and approval settings into the launch where the host supports them. T3 runtime modes do not express the TOML filesystem sandbox or Codex approval policy. Under inherited permissions, include the role’s action limits in its brief (for Explorer, no edits or approval requests), and disclose any unenforced limits. Inspection-only describes the assignment. When the user or project requires an enforced sandbox, verify that boundary before assigning the work. Honor any required model, provider, or other explicit settings. If a requirement cannot be met, report it and keep Root within its existing permissions.
 
-Use the [Codex preset guide](references/codex-setup.md) only when asked to configure custom roles. Its [compatibility notes](references/compatibility.md) apply to that preset. Leave project configuration alone during ordinary delegation. If the host blocks a launch, report what happened, what you completed, and which assignment still needs a child. Only report a child result after the child returns it.
+Use the [Codex preset guide](references/codex-setup.md) only when asked to configure custom roles. Its [compatibility notes](references/compatibility.md) apply to that preset. Leave project configuration alone during ordinary delegation. If a launch is blocked, continue independent assignments whose settings and permissions are available. Report the blocker, completed work, and remaining tasks. Only report a child result after the child returns it.

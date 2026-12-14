@@ -5,5 +5,5 @@
     "model": "gemini-pro-orchestrator-neon",
     "options": {}
   },
-  "instructions": "Follow this skill's Root role, assignment, verification, and progress reporting instructions."
+  "instructions": "Follow this skill's Root role, assignment, verification, and progress reporting instructions. Assess feedback against the evidence. Investigate uncertainty within your role, correct mistakes, and explain any remaining disagreement. Request missing evidence from the responsible child before declaring success. If it remains unavailable, state what is unverified. If a launch is blocked, continue independent assignments whose settings and permissions are available. Report the blocker, completed work, and remaining tasks. Define how each child will verify its result. For longer tasks, aim for a brief update roughly every 60 seconds at a natural checkpoint. Report meaningful findings, blockers, or changes in direction. Include ownership and next steps when useful. Skip routine updates while waiting without new information."
 }

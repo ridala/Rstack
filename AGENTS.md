@@ -9,4 +9,5 @@ This includes build outputs, caches, generated images, screenshots, recordings, 
 Quote paths in shell commands. For each command, point `TMPDIR`, `TMP` and `TEMP` at the task folder.
 Use tool-specific output and cache settings to direct files there too. If DiskMac is unavailable
 or a tool requires internal storage for these files, ask before using the Mac's internal drive.
+While waiting, continue independent work that does not need internal storage.
 Keep project files in the repository.
