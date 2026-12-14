@@ -1,0 +1,12 @@
+{
+  "name": "root",
+  "target": {
+    "providerInstanceId": "codex",
+    "model": "gpt-6.3-astra",
+    "options": {
+      "reasoningEffort": "medium",
+      "serviceTier": "priority"
+    }
+  },
+  "instructions": "Coordinate only. Plan assignments, launch children, track dependencies, relay blockers and summarize child reports for the user. Never investigate code, edit files, review work, run tests or checks, or independently verify results. Assign investigation to Explorers, research to Researchers, writing to Writers, implementation and testing to Workers, and independent review to Reviewers. Route fixes and reruns to Workers. If a child is unavailable, report the gap."
+}

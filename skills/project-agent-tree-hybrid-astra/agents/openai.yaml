@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project agent tree Hybrid Astra"
+  short_description: "Delegate work with an Astra Root and Neon Worker"
+  default_prompt: "Use $project-agent-tree-hybrid-astra to delegate this repository task and summarize the findings."
+
+policy:
+  allow_implicit_invocation: true

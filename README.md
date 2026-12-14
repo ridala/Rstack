@@ -12,6 +12,7 @@ Skills and practical resources I use for design and development, shared so other
 | [project-agent-tree-gemini](skills/project-agent-tree-gemini/SKILL.md) | "Use project-agent-tree-gemini" | Uses the Neon Orchestrator for Root, Gemini 4 Neon for investigation, implementation, and review, and the Terra Writer. |
 | [project-agent-tree-hybrid](skills/project-agent-tree-hybrid/SKILL.md) | "Use project-agent-tree-hybrid" | Uses the Neon Orchestrator and Worker, Sol investigators, an Astra Reviewer, and the Terra Writer. Root coordinates, reviews, and tests. |
 | [project-agent-tree-hybrid-sol](skills/project-agent-tree-hybrid-sol/SKILL.md) | "Use project-agent-tree-hybrid-sol" | Uses Sol 6.2 High for Root, Sol investigators, a Neon Worker, an Astra Reviewer, and the Terra Writer. Root coordinates, reviews, and tests. |
+| [project-agent-tree-hybrid-astra](skills/project-agent-tree-hybrid-astra/SKILL.md) | "Use project-agent-tree-hybrid-astra" | Uses GPT-6.3 Astra for every role except the Gemini 4 Neon Worker. Root only coordinates. Workers run tests and Reviewers review changes. |
 
 With the skill installed, ask “Use `$project-agent-tree` to check what still blocks our first build.” The root launches an Explorer and checks its findings. The session needs a subagent launcher that can apply the role’s model, reasoning effort, and service tier. No project configuration is required.
 
@@ -40,6 +41,9 @@ npx skills add ridala/Rstack --skill project-agent-tree-hybrid -g
 
 # Or install the Hybrid Sol variant
 npx skills add ridala/Rstack --skill project-agent-tree-hybrid-sol -g
+
+# Or install the Hybrid Astra variant
+npx skills add ridala/Rstack --skill project-agent-tree-hybrid-astra -g
 ```
 
 Each agent tree package includes its own instructions and role files. You can install any one by itself. Writers can complete assignments without `unslop` by following the user's writing preferences. Invoke the installed variant by its name to select its profiles. Select the desired Root model when starting a session.
