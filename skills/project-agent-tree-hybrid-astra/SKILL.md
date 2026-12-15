@@ -34,10 +34,18 @@ Use the [Root profile](assets/agents/root.json) when starting a Root session. Se
 Choose the launch tool using the host's routing rules. On T3, use `delegate_task` for cross-provider children and settings that native spawn cannot establish.
 
 1. Call `orchestrator_capabilities` before the first delegation, following the host's discovery rules. Resolve the profile's provider and model against the catalog.
-2. Pass the profile's `target` as the launch target. Worker uses Antigravity with `gemini-4-neon` and `thought_level: high`. All Codex children use `gpt-6.3-astra` at Standard speed. Explorer, Researcher, and Writer use Medium reasoning. Reviewer uses High reasoning. Codex options are `reasoningEffort` and `serviceTier`, with `priority` for Fast and `default` for Standard.
+2. Pass the profile's `target` as the launch target. Worker normally uses Antigravity with `gemini-4-neon` and `thought_level: high`. All Codex children use `gpt-6.3-astra` at Standard speed. Explorer, Researcher, and Writer use Medium reasoning. Reviewer uses High reasoning. Codex options are `reasoningEffort` and `serviceTier`, with `priority` for Fast and `default` for Standard.
 3. Include the profile's `instructions` and assignment limits in the child brief. Follow the launch result's completion instructions and its `next` field.
 
-On another host, use equivalent provider and option controls. If the host cannot establish a requested setting, report the field and ask before substituting a profile. Check execution metadata against the requested model and options before using a child's result. Distinguish requested settings from those the host confirmed.
+On another host, use equivalent provider and option controls. Except for the Worker quota fallback below, report any unsupported setting and ask before substituting a profile. Check execution metadata against the requested model and options before using a child's result. Distinguish requested settings from those the host confirmed.
+
+## Worker quota fallback
+
+Only when the provider confirms Gemini 4 Neon has exhausted its usage quota, use the Worker profile's `fallback_target` as the launch `target` without asking. Tell the user that Workers are switching to GPT-6.3 Astra High Standard and why. Keep the same Worker instructions, permissions, and verification requirements. Check launch metadata against the selected target.
+
+If Neon stopped mid-task, confirm the original run has ended before reassigning its scope. Give the replacement any progress report and ask it to inspect existing changes, preserve completed work, and finish only what remains. Use Astra for new Worker assignments while the quota is exhausted. Return to Neon for new assignments when quota resets.
+
+Timeouts, temporary rate limits, ambiguous errors, and failed tests do not authorize a switch. If the fallback cannot run as configured, report the blocker and continue independent work. Ask before using another model.
 
 ## Choose the assignment
 

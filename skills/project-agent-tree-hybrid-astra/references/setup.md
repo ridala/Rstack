@@ -6,7 +6,7 @@ This package includes its own workflow and role profiles. Install it separately 
 npx skills add ridala/Rstack --skill project-agent-tree-hybrid-astra -g
 ```
 
-Select Codex and `gpt-6.3-astra` with Medium reasoning and Fast speed when starting Root. The host must support delegation to Antigravity for Worker and Codex for Explorer, Researcher, Reviewer, and Writer. Provider identifiers can differ across hosts. Resolve them through the host's catalog.
+Select Codex and `gpt-6.3-astra` with Medium reasoning and Fast speed when starting Root. The host must support delegation to Antigravity for Worker and Codex for the fallback Worker, Explorer, Researcher, Reviewer, and Writer. Provider identifiers can differ across hosts. Resolve them through the host's catalog.
 
 | Role | Provider | Model | Reasoning | Service tier |
 | --- | --- | --- | --- | --- |
@@ -14,10 +14,11 @@ Select Codex and `gpt-6.3-astra` with Medium reasoning and Fast speed when start
 | Explorer | Codex | `gpt-6.3-astra` | Medium | Standard |
 | Researcher | Codex | `gpt-6.3-astra` | Medium | Standard |
 | Worker | Antigravity | `gemini-4-neon` | High | Provider default |
+| Worker (Neon quota exhausted) | Codex | `gpt-6.3-astra` | High | Standard |
 | Reviewer | Codex | `gpt-6.3-astra` | High | Standard |
 | Writer | Codex | `gpt-6.3-astra` | Medium | Standard |
 
-Worker uses Antigravity's `thought_level` option. Codex roles use `reasoningEffort` and `serviceTier`. Fast maps to `priority` and Standard maps to `default`. The JSON profiles contain the respective target objects.
+Root automatically selects the Worker profile's `fallback_target` only for confirmed Neon quota exhaustion and informs the user. The primary Worker uses Antigravity's `thought_level` option. Codex roles use `reasoningEffort` and `serviceTier`. Fast maps to `priority` and Standard maps to `default`. The JSON profiles contain the respective target objects.
 
 The optional `unslop` skill helps with public-facing copy and explicit editing requests. To install it, run the following command.
 
